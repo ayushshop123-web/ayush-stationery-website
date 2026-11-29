@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush Stationery and Xerox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#101010;color:white}
+header{background:#c99b38;color:#111;padding:25px;text-align:center}
+header h1{margin:0}
+nav{padding:14px;text-align:center;background:#222}
+nav a{color:#e5bd62;margin:10px;text-decoration:none}
+section{padding:20px}
+h2{color:#e5bd62}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#252525;padding:18px;border:1px solid #b78b31;border-radius:10px}
+input,select,button{padding:12px;margin:5px 0;width:100%;border-radius:6px;border:0}
+button{background:#d5a83e;color:#111;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border:1px solid #b78b31;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>AYUSH STATIONERY</h1>
+<h3>AND XEROX</h3>
+<p>Your One Stop Shop</p>
+</header>
+<nav>
+<a href="#products">Products</a>
+<a href="#sales">Daily Sales</a>
+<a href="#rates">Xerox Rates</a>
+</nav>
+
+<section id="products">
+<h2>Our Departments</h2>
+<div class="grid">
+<div class="card">📚 Stationery</div>
+<div class="card">🖨️ Xerox & Printing</div>
+<div class="card">🎁 Gifts & Decoration</div>
+</div>
+</section>
+
+<section id="rates">
+<h2>Xerox Rates</h2>
+<div class="card">
+Black & White: ₹2 per page<br><br>
+Colour Xerox: ₹8 per page
+</div>
+</section>
+
+<section id="sales">
+<h2>Daily Sales Entry</h2>
+<div class="card">
+<label>Date</label>
+<input type="date" id="date">
+<label>Product / Service</label>
+<input id="item" placeholder="Enter product name">
+<label>Quantity</label>
+<input type="number" id="qty" placeholder="Quantity">
+<label>Amount (₹)</label>
+<input type="number" id="amount" placeholder="Total amount">
+<label>Payment Mode</label>
+<select id="mode">
+<option>Cash</option>
+<option>Online</option>
+</select>
+<button onclick="addSale()">Add Sale</button>
+</div>
+<h2>Sales Records</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Amount</th><th>Payment</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+<h2>Today's Summary</h2>
+<div class="card">
+<p>Total Sales: ₹<span id="total">0</span></p>
+<p>Cash: ₹<span id="cash">0</span></p>
+<p>Online: ₹<span id="online">0</span></p>
+</div>
+</section>
+
+<script>
+let sales=[];
+function addSale(){
+let date=document.getElementById('date').value;
+let item=document.getElementById('item').value;
+let qty=Number(document.getElementById('qty').value);
+let amount=Number(document.getElementById('amount').value);
+let mode=document.getElementById('mode').value;
+if(!date||!item||qty<=0||amount<=0){
+alert('Please fill all details');
+return;
+}
+sales.push({date,item,qty,amount,mode});
+showSales();
+document.getElementById('item').value='';
+document.getElementById('qty').value='';
+document.getElementById('amount').value='';
+}
+function showSales(){
+let html='',total=0,cash=0,online=0;
+sales.forEach(s=>{
+html+=`<tr><td>${s.date}</td><td>${s.item}</td><td>${s.qty}</td><td>₹${s.amount}</td><td>${s.mode}</td></tr>`;
+total+=s.amount;
+if(s.mode==='Cash')cash+=s.amount;
+else online+=s.amount;
+});
+document.getElementById('records').innerHTML=html;
+document.getElementById('total').textContent=total;
+document.getElementById('cash').textContent=cash;
+document.getElementById('online').textContent=online;
+}
+</script>
+</body>
+</html>
